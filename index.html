@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Gun Shooting Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="gameMenu" class="screen active">
+            <h1>Multiplayer Shooting Arena</h1>
+            <div class="menu-content">
+                <input type="text" id="playerName" placeholder="Enter your name" maxlength="15">
+                <button id="joinGameBtn">Join Game</button>
+                <div id="connectionStatus">Connecting...</div>
+            </div>
+        </div>
+
+        <div id="gameScreen" class="screen">
+            <div id="gameUI">
+                <div id="playerInfo">
+                    <div id="playerName-display"></div>
+                    <div id="playerHealth">Health: <span id="health">100</span></div>
+                    <div id="playerScore">Score: <span id="score">0</span></div>
+                </div>
+                <div id="gameStats">
+                    <div id="playersOnline">Players: <span id="playerCount">0</span></div>
+                    <div id="gameTime">Time: <span id="timer">0:00</span></div>
+                </div>
+            </div>
+            
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div id="controls">
+                <div class="control-info">
+                    <p>WASD: Move | Mouse: Aim | Click: Shoot | R: Reload</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameOver" class="screen">
+            <h2>Game Over</h2>
+            <div id="finalStats">
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Kills: <span id="finalKills">0</span></p>
+                <p>Deaths: <span id="finalDeaths">0</span></p>
+            </div>
+            <button id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
